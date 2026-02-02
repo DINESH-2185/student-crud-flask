@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Project</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<h1>Student Management System</h1>
+
+<a href="/add">➕ Add Student</a>
+
+<h2>Student List</h2>
+
+{% if students %}
+<ul>
+    {% for s in students %}
+      <li>
+    <b>{{ s[1] }}</b> - {{ s[2] }}
+
+    <a href="/edit/{{ s[0] }}" class="btn">✏️ Edit</a>
+
+    <a href="/delete/{{ s[0] }}" class="delete-btn">🗑 Delete</a>
+</li>
+
+
+    {% endfor %}
+</ul>
+{% else %}
+<p>No students added yet.</p>
+{% endif %}
+
+</body>
+
+
+   
+</html>
